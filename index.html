@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Language Lab: Sentence Starters</title>
+  <style>
+    :root {
+      --primary: #00456f;
+      --primary-dark: #003554;
+      --terracotta: #b65e3c;
+      --terracotta-soft: #f3e2d8;
+      --bg: #f7f5ef;
+      --card: #ffffff;
+      --card-soft: #fcfbf8;
+      --text: #1f2a34;
+      --muted: #5b6670;
+      --border: #d9d6cf;
+      --shadow: 0 10px 24px rgba(0, 53, 84, 0.08);
+      --radius: 22px;
+      --max-width: 1380px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #fbfaf6 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.58;
+    }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 28px));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      padding: 18px 0 12px;
+    }
+
+    .header-card {
+      background: linear-gradient(135deg, rgba(182, 94, 60, 0.08), rgba(255,255,255,0.98) 36%, rgba(0, 69, 111, 0.04));
+      border: 1px solid rgba(0, 69, 111, 0.08);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .header-logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex: 0 0 auto;
+      border: 2px solid rgba(0, 69, 111, 0.10);
+      background: #fff;
+      box-shadow: 0 6px 16px rgba(0, 53, 84, 0.08);
+    }
+
+    .header-title-group {
+      display: grid;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .header-card h1 {
+      margin: 0;
+      color: var(--primary);
+      font-size: clamp(1.45rem, 2.7vw, 2.15rem);
+    }
+
+    .header-card p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 78ch;
+    }
+
+    .help-note {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .unit-grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .unit-tab {
+      border: 1px solid rgba(0, 69, 111, 0.12);
+      background: var(--card);
+      color: var(--primary);
+      padding: 6px 8px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      line-height: 1.18;
+      cursor: pointer;
+      transition: 0.18s ease;
+      text-align: center;
+      min-height: 31px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+    }
+
+    .unit-tab:hover,
+    .unit-tab:focus-visible {
+      background: #f4f8fb;
+      outline: none;
+      transform: translateY(-1px);
+    }
+
+    .unit-tab.active {
+      background: linear-gradient(135deg, var(--primary), var(--terracotta));
+      color: white;
+      border-color: transparent;
+    }
+
+    .main {
+      padding: 8px 0 24px;
+    }
+
+    .unit-panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid rgba(0, 69, 111, 0.08);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+      overflow: visible;
+    }
+
+    .unit-panel.active {
+      display: block;
+    }
+
+    .unit-head {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .unit-head h2 {
+      margin: 0;
+      color: var(--primary);
+      font-size: clamp(1.25rem, 2vw, 1.85rem);
+    }
+
+    .unit-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 84ch;
+    }
+
+    .sections {
+      display: grid;
+      gap: 14px;
+    }
+
+    details.section-box {
+      border: 1px solid rgba(0, 69, 111, 0.10);
+      border-radius: 18px;
+      overflow: visible;
+      background: #fff;
+    }
+
+    details.section-box[open] {
+      box-shadow: 0 8px 18px rgba(0, 53, 84, 0.05);
+    }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 18px;
+      font-weight: 800;
+      color: var(--primary);
+      background: linear-gradient(180deg, rgba(182, 94, 60, 0.08) 0%, #fbfcfd 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    .summary-text {
+      display: grid;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .summary-text small {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .chevron {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--terracotta-soft);
+      color: var(--terracotta);
+      flex: 0 0 auto;
+      transition: transform 0.2s ease;
+      font-size: 1rem;
+    }
+
+    details[open] .chevron { transform: rotate(180deg); }
+
+    .section-content {
+      padding: 0 18px 18px;
+      border-top: 1px solid rgba(0, 69, 111, 0.08);
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .mini-card {
+      background: linear-gradient(180deg, var(--card-soft) 0%, rgba(182, 94, 60, 0.045) 100%);
+      border: 1px solid rgba(0, 69, 111, 0.08);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .mini-card h4 {
+      margin: 0 0 10px;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    .phrase-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .phrase {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #f9fbfc 0%, rgba(182, 94, 60, 0.05) 100%);
+      border: 1px solid rgba(0, 69, 111, 0.08);
+      color: var(--text);
+      position: relative;
+    }
+
+    .term {
+      border-bottom: 2px dotted var(--terracotta);
+      color: var(--primary-dark);
+      cursor: help;
+      font-weight: 700;
+    }
+
+    .term:focus-visible {
+      outline: 2px solid rgba(182, 94, 60, 0.28);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .tooltip {
+      position: fixed;
+      max-width: 300px;
+      min-width: 190px;
+      background: #fffdf9;
+      color: var(--text);
+      border: 1px solid rgba(182, 94, 60, 0.22);
+      border-radius: 12px;
+      box-shadow: 0 10px 22px rgba(0, 53, 84, 0.14);
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .tooltip.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .footer {
+      padding: 0 0 26px;
+    }
+
+    .footer p {
+      margin: 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    @media (max-width: 1100px) {
+      .content-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .unit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .unit-tab {
+        font-size: 0.84rem;
+        min-height: 40px;
+        padding: 8px 10px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(var(--max-width), calc(100% - 18px));
+      }
+
+      .header-card,
+      .unit-panel {
+        padding: 16px;
+        border-radius: 22px;
+      }
+
+      .header-logo {
+        width: 60px;
+        height: 60px;
+      }
+
+      .unit-grid { grid-template-columns: 1fr; }
+      .unit-tab {
+        min-height: 42px;
+        font-size: 0.88rem;
+      }
+      summary { padding: 14px; }
+      .section-content { padding: 0 14px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-card">
+        <div class="header-brand">
+          <img class="header-logo" src="logo.png" alt="Logo" />
+          <div class="header-title-group">
+            <h1>Language Lab: Sentence Starters (B2+)</h1>
+          </div>
+        </div>
+        <div class="unit-grid" id="unitTabs"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container" id="unitPanels"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Created by: Panagiotis Domvros, Teacher of English & Drama, Principal of the 1st Junior High School of Pylea</p>
+    </div>
+  </footer>
+
+  <div class="tooltip" id="tooltip"></div>
+
+  <script>
+    const units = [
+      {
+        id: 1,
+        title: "Places, Information and Culture",
+        intro: "This unit collects sentence starters for describing places, paraphrasing informational texts, writing descriptive paragraphs, presenting recipes, comparing digital and film photography, and writing about another country or culture.",
+        sections: [
+          {
+            title: "Showing a visitor around",
+            subtitle: "Openings, directions, atmosphere and recommendations",
+            cards: [
+              {
+                heading: "Opening the tour",
+                items: [
+                  "If you’re visiting my area, the first place I’d take you to is …",
+                  "You really can’t leave without seeing …",
+                  "One of the best-known landmarks here is …"
+                ]
+              },
+              {
+                heading: "Giving directions and locating places",
+                items: [
+                  "Right in the centre of the town, you’ll find …",
+                  "If you follow the path that starts near …, you’ll come to …",
+                  "A little further out, in a spot with a wide view over the area, stands …"
+                ]
+              },
+              {
+                heading: "Describing features and atmosphere",
+                items: [
+                  "The first thing that strikes you when you arrive is …",
+                  "The building / landscape is especially impressive because of …",
+                  "What makes the place memorable is the way … and … combine to create …"
+                ]
+              },
+              {
+                heading: "Adding a personal recommendation",
+                items: [
+                  "Personally, I like going there in the early evening because …",
+                  "One detail worth noticing is …",
+                  "It’s the kind of place where you can really appreciate …"
+                ]
+              },
+              {
+                heading: "Linking place to community life",
+                items: [
+                  "Local people often gather here to …",
+                  "Older residents sometimes say that this place used to …",
+                  "If you happen to visit during …, you’ll see the area at its liveliest."
+                ]
+              },
+              {
+                heading: "Sensory description",
+                items: [
+                  "As you get closer, the first thing you notice is the sound of …",
+                  "The smell of … in the air gives the whole place a distinctive character.",
+                  "If you look carefully at the colours of …, you’ll notice a striking contrast with …"
+                ]
+              }
+            ]
+          },
+          {
+            title: "Paraphrasing an informational text",
+            subtitle: "Main idea, facts, importance and clarification",
+            cards: [
+              {
+                heading: "Introducing the main idea",
+                items: [
+                  "In simple terms, the text explains …",
+                  "If I had to explain what … is, I’d say that …",
+                  "The text mainly focuses on the fact that …"
+                ]
+              },
+              {
+                heading: "Organising factual information",
+                items: [
+                  "The text begins by explaining that … and then goes on to describe …",
+                  "One interesting point the writer mentions is that …",
+                  "Another detail worth noting is that …"
+                ]
+              },
+              {
+                heading: "Explaining importance",
+                items: [
+                  "What makes this particularly important is …",
+                  "Its importance for the local environment lies in the fact that …",
+                  "The writer emphasises that it matters to local people because …"
+                ]
+              },
+              {
+                heading: "Clarifying difficult terms",
+                items: [
+                  "When the text refers to …, it basically means that …",
+                  "Put more simply, this means …"
+                ]
+              }
+            ]
+          },
+          {
+            title: "A descriptive paragraph about a landmark",
+            subtitle: "Topic sentence, development and conclusion",
+            cards: [
+              {
+                heading: "Topic sentence",
+                items: [
+                  "One of the most important landmarks in the area is …",
+                  "At the heart of … stands …, a place that attracts visitors because …",
+                  "If I had to choose one site that represents the area, it would be …"
+                ]
+              },
+              {
+                heading: "Supporting details",
+                items: [
+                  "It is located in … and immediately catches the visitor’s eye because …",
+                  "Its history goes back to a period when …",
+                  "Today, the site serves as … and continues to attract …"
+                ]
+              },
+              {
+                heading: "Language for development",
+                items: [
+                  "What sets it apart from similar places is …",
+                  "Its architecture / natural beauty is characterised by …"
+                ]
+              },
+              {
+                heading: "Concluding sentence",
+                items: [
+                  "All things considered, it is more than just a landmark; it is a symbol of …",
+                  "For that reason, it remains a must-see for anyone visiting the area."
+                ]
+              }
+            ]
+          },
+          {
+            title: "A recipe feature or cooking column",
+            subtitle: "Introducing, sequencing, tips and serving",
+            cards: [
+              {
+                heading: "Introducing the dish",
+                items: [
+                  "One dish that is strongly associated with this region is …",
+                  "If you’d like to bring the flavour of the area into your kitchen, you could try …",
+                  "What makes this recipe appealing is both its flavour and the simplicity of its ingredients."
+                ]
+              },
+              {
+                heading: "Sequencing the method",
+                items: [
+                  "Before you begin, make sure you have all the ingredients ready.",
+                  "The first step is to …",
+                  "Once the mixture is smooth, add …",
+                  "As the dish cooks, you’ll notice the aroma of … filling the kitchen."
+                ]
+              },
+              {
+                heading: "Offering practical tips",
+                items: [
+                  "The secret to an authentic result lies in …",
+                  "Pay close attention when …, because this will affect the final result.",
+                  "For extra flavour, you could add a little …"
+                ]
+              },
+              {
+                heading: "Serving suggestion",
+                items: [
+                  "Serve it while it is still warm, ideally with …",
+                  "Whether served as a main course or as a treat, this recipe is likely to be a success.",
+                  "Enjoy your meal."
+                ]
+              }
+            ]
+          },
+          {
+            title: "A comparison paragraph",
+            subtitle: "Digital and film photography",
+            cards: [
+              {
+                heading: "Introducing the comparison",
+                items: [
+                  "The arrival of digital photography completely changed the way we capture everyday moments.",
+                  "If we compare digital cameras with older film-based methods, several key differences become clear.",
+                  "Digital photography has transformed daily life largely because of its speed and convenience."
+                ]
+              },
+              {
+                heading: "Explaining advantages",
+                items: [
+                  "The main advantage of digital technology is that users can view and select images immediately.",
+                  "Unlike in the past, when people had to wait for film to be developed, we can now check and delete photos at once.",
+                  "Digital cameras are also more economical in the long term because images can be stored without printing every shot.",
+                  "In terms of editing, digital tools offer options that were once available only to specialists."
+                ]
+              },
+              {
+                heading: "Adding contrast and ending",
+                items: [
+                  "On the other hand, some people still value the artistic quality of film.",
+                  "Even so, the speed, storage capacity and flexibility of digital photography make it the more practical choice for most users.",
+                  "Overall, digital photography has gained ground because it combines quality, convenience and control."
+                ]
+              }
+            ]
+          },
+          {
+            title: "An informative paragraph about another country or culture",
+            subtitle: "Openings, examples and conclusions",
+            cards: [
+              {
+                heading: "Opening the paragraph",
+                items: [
+                  "As part of a cultural exchange project, … would make an especially interesting destination because …",
+                  "This country has a rich cultural heritage, reflected in its traditions, architecture and everyday life.",
+                  "Learning about this country reveals a place where tradition and modern life exist side by side."
+                ]
+              },
+              {
+                heading: "Adding information and examples",
+                items: [
+                  "It is particularly well known for …, as can be seen in places such as …",
+                  "Its culture is closely connected with …, which is evident in …",
+                  "A good example of a local custom is …, which symbolises …"
+                ]
+              },
+              {
+                heading: "Cause, effect and exemplification",
+                items: [
+                  "Because of its geographical position, the country has developed …",
+                  "As a result of its long history, visitors can encounter a wide range of …",
+                  "For instance, anyone visiting cities such as … will notice …"
+                ]
+              },
+              {
+                heading: "Concluding sentence",
+                items: [
+                  "Taken together, these features make the country a strong choice for an educational visit or cultural project.",
+                  "Overall, it offers learners valuable insights into …"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "Family Life and Intercultural Understanding",
+        intro: "This unit collects sentence starters for family advice, summary skills, retelling information, and welcoming a child from another country.",
+        sections: [
+          {
+            title: "Giving advice within the family",
+            subtitle: "Open gently, suggest politely, end positively",
+            cards: [
+              {
+                heading: "Opening a sensitive discussion",
+                items: [
+                  "I’d like to share a thought about the way we …",
+                  "I think our relationship would improve if we tried to …",
+                  "I feel we need to talk a little more openly about …"
+                ]
+              },
+              {
+                heading: "Making suggestions politely",
+                items: [
+                  "One good way for us to spend more quality time together would be to …",
+                  "Perhaps we could find a compromise on … so that …",
+                  "I understand your concern, but I think that if we …, it would help …",
+                  "I would really appreciate it if, in future, we could …"
+                ]
+              },
+              {
+                heading: "Ending positively",
+                items: [
+                  "That way, everyone in the family would feel more …",
+                  "I’m sure a small change like this would bring us closer together."
+                ]
+              }
+            ]
+          },
+          {
+            title: "Summary and text organisation",
+            subtitle: "Main idea, subheadings and key words",
+            cards: [
+              {
+                heading: "Identifying the main idea",
+                items: [
+                  "The central idea of the text is …",
+                  "The writer’s main point is that …",
+                  "In essence, the paragraph explains that …"
+                ]
+              },
+              {
+                heading: "Creating subheadings",
+                items: [
+                  "A suitable subheading for this section would be …",
+                  "This paragraph could be summed up as …"
+                ]
+              },
+              {
+                heading: "Choosing key words",
+                items: [
+                  "The most important key words in the text are …",
+                  "Without the words … and …, the meaning would be incomplete."
+                ]
+              }
+            ]
+          },
+          {
+            title: "Retelling information about a children’s support organisation",
+            subtitle: "Introduce it, explain it, respond to it",
+            cards: [
+              {
+                heading: "Introducing the topic",
+                items: [
+                  "Today I learnt something really interesting about a children’s support organisation.",
+                  "I wanted to tell you about an organisation that impressed me because …",
+                  "I came across a story about this organisation and thought you’d be interested to hear how …"
+                ]
+              },
+              {
+                heading: "Explaining how it works",
+                items: [
+                  "What makes the organisation stand out is that it offers children …",
+                  "Rather than simply providing accommodation, it aims to create a stable family environment where …",
+                  "Its main goal is to make sure children grow up in a setting where …",
+                  "I was especially struck by the role of the adult carers, who …"
+                ]
+              },
+              {
+                heading: "Expressing a response and suggesting action",
+                items: [
+                  "What I find most powerful about its work is that it gives children the chance to …",
+                  "It is genuinely moving to see how care and stability can change a child’s life.",
+                  "What stayed with me most is the idea that family is not only about …",
+                  "It made me think that our class could perhaps …",
+                  "Maybe we should look into how organisations like this operate and how people can support them."
+                ]
+              }
+            ]
+          },
+          {
+            title: "Hosting a child from another country",
+            subtitle: "Welcome, support, share and reflect",
+            cards: [
+              {
+                heading: "Helping a guest feel welcome",
+                items: [
+                  "The first thing I would want our guest to feel is that they are safe and welcome.",
+                  "To break the ice on the first day, we could …",
+                  "A simple gesture that would help them feel comfortable straight away would be to …"
+                ]
+              },
+              {
+                heading: "Responding to possible difficulties",
+                items: [
+                  "I understand that differences in language and customs can be challenging, so I would try to …",
+                  "If they started to miss home, I would …",
+                  "To help them settle in, I would explain that …"
+                ]
+              },
+              {
+                heading: "Planning shared activities and reflecting on value",
+                items: [
+                  "A good way to introduce them to our culture would be to take them to …",
+                  "They might enjoy trying … or taking part in …",
+                  "Through shared activities such as …, we would probably find common interests quite quickly.",
+                  "The real purpose of hosting someone is not simply to offer accommodation, but to build a genuine connection.",
+                  "By welcoming a child from another country, we also gain the opportunity to learn something new ourselves."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: "Friendship and Reflective Editing",
+        intro: "This unit offers reference language for revising a piece of writing and for writing an informal letter or email from camp.",
+        sections: [
+          {
+            title: "Revising and improving a piece of writing",
+            subtitle: "Notice, improve and respond to feedback",
+            cards: [
+              {
+                heading: "Noticing areas for improvement",
+                items: [
+                  "When I read the text again, I realised that the wording in this part needs to be clearer.",
+                  "The meaning is understandable, but a few spelling mistakes still need correcting.",
+                  "The link between the first and second paragraphs feels too sudden, so I should add a smoother transition."
+                ]
+              },
+              {
+                heading: "Improving style and vocabulary",
+                items: [
+                  "Instead of the word …, I could use … to make the writing more precise and engaging.",
+                  "To avoid repeating the word friend, I could use expressions such as close companion, trusted friend or someone I can rely on.",
+                  "To make the description more vivid, I could add more specific adjectives and details."
+                ]
+              },
+              {
+                heading: "Responding to feedback",
+                items: [
+                  "After reading my classmate’s comment, I decided to change …",
+                  "My teacher’s feedback on the structure helped me reorganise the paragraph more effectively.",
+                  "As a result of the suggestions I received, the text is now more complete because I added …"
+                ]
+              }
+            ]
+          },
+          {
+            title: "An informal letter or email from camp",
+            subtitle: "Open naturally, describe daily life, close warmly",
+            cards: [
+              {
+                heading: "Opening the letter",
+                items: [
+                  "I’m writing to you from camp, where every day feels like a new adventure.",
+                  "I hope you’re doing well. Even though I’m away, I often think about the times we’ve shared.",
+                  "I just wanted to tell you what life has been like here so far."
+                ]
+              },
+              {
+                heading: "Describing daily life",
+                items: [
+                  "Life here is full of activity, as each day begins with …",
+                  "The thing that has impressed me most is meeting people who …",
+                  "What I’ve enjoyed most so far is …"
+                ]
+              },
+              {
+                heading: "Closing naturally",
+                items: [
+                  "I can’t wait to see you again and tell you all the details properly.",
+                  "Until then, take care and write back when you can.",
+                  "Lots of love / Best wishes,"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: "Argumentative Texts and Style",
+        intro: "This unit brings together reference language for analysing argumentative texts, evaluating persuasiveness and identifying tone and style.",
+        sections: [
+          {
+            title: "Analysing an argumentative text",
+            subtitle: "Topic, purpose, claims, arguments and cohesion",
+            cards: [
+              {
+                heading: "Identifying topic and purpose",
+                items: [
+                  "The text addresses the issue of …, which is highly relevant to school life today.",
+                  "The speaker’s main aim is to raise awareness of …",
+                  "Through the speech, the writer tries to propose solutions to the problem of …"
+                ]
+              },
+              {
+                heading: "Analysing the introduction and conclusion",
+                items: [
+                  "In the introduction, the speaker opens with … in order to capture the audience’s attention.",
+                  "From the opening, we can already see the position that will be developed, namely that …",
+                  "The conclusion works as a summary of the main points and reinforces the speaker’s message.",
+                  "The final lines function as a call to action, encouraging the audience to …"
+                ]
+              },
+              {
+                heading: "Identifying claims and supporting arguments",
+                items: [
+                  "The main claim put forward in the text is that …",
+                  "To support this view, the writer argues that …",
+                  "A further point used to strengthen the claim is the reference to …",
+                  "The speaker connects the values of education with modern school life by suggesting that …"
+                ]
+              },
+              {
+                heading: "Commenting on cohesion",
+                items: [
+                  "The shift from one paragraph to the next is smooth because of the linking phrase …",
+                  "The ideas are developed logically, moving from the general issue to specific examples and proposals."
+                ]
+              }
+            ]
+          },
+          {
+            title: "Evaluating persuasiveness",
+            subtitle: "Strength of arguments, emotional appeal and personal judgement",
+            cards: [
+              {
+                heading: "Judging the strength of arguments",
+                items: [
+                  "The arguments are convincing because they are based on …",
+                  "The writer strengthens the case by using examples, statistics or real-life evidence.",
+                  "Although the intention is positive, the point about … is less convincing because it lacks clear support.",
+                  "The line of reasoning is effective because it develops in a logical sequence."
+                ]
+              },
+              {
+                heading: "Commenting on emotional appeal",
+                items: [
+                  "Emotionally charged words such as … encourage the audience to respond more strongly to the message.",
+                  "The text becomes more persuasive because it appeals to values such as fairness, responsibility and hope.",
+                  "This particular passage is likely to affect the reader emotionally, making the argument more memorable."
+                ]
+              },
+              {
+                heading: "Giving a personal evaluation",
+                items: [
+                  "In my view, the speaker achieves the intended purpose because …",
+                  "One point that could be developed further is …",
+                  "When I compare these ideas with the reality in my own school, I can see that …"
+                ]
+              }
+            ]
+          },
+          {
+            title: "Identifying tone and style",
+            subtitle: "Overall style, language choices and purpose",
+            cards: [
+              {
+                heading: "Describing the overall style",
+                items: [
+                  "The style of the text is formal and serious, which suits its purpose well.",
+                  "The speaker adopts a dynamic and assertive tone in order to engage the audience.",
+                  "At certain points, the writing becomes more personal and emotional, especially when …",
+                  "The writer also uses direct language to create a stronger connection with the reader."
+                ]
+              },
+              {
+                heading: "Linking style to language choices",
+                items: [
+                  "The use of the first person gives the text a more personal and immediate quality.",
+                  "Frequent use of imperatives or modal verbs makes the tone more persuasive and directive.",
+                  "More formal vocabulary and longer sentence patterns create an academic tone.",
+                  "Descriptive adjectives and figurative language give the passage a more vivid quality."
+                ]
+              },
+              {
+                heading: "Linking style to purpose",
+                items: [
+                  "The serious tone is appropriate because the text is addressed to …",
+                  "The shift from formal to slightly more personal language helps bridge the gap between speaker and audience.",
+                  "Rhetorical questions make the text livelier and encourage the audience to think more deeply."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 5,
+        title: "Work, Study Pathways and Employability",
+        intro: "This unit gathers sentence starters for CV writing, study and career reflection, action verbs for a CV and cover letters.",
+        sections: [
+          {
+            title: "A CV and professional profile",
+            subtitle: "Sections, focus and interview preparation",
+            cards: [
+              {
+                heading: "Organising the main sections",
+                items: [
+                  "In the Education section, list schools, courses and qualifications in a clear order.",
+                  "In the Skills section, highlight abilities that are directly relevant to the role.",
+                  "In Interests and Activities, include experiences that show commitment, teamwork or initiative."
+                ]
+              },
+              {
+                heading: "Interview questions an employer might ask",
+                items: [
+                  "Could you describe a situation in which you had to work with others to achieve a goal?",
+                  "What do you consider your strongest quality for this role?",
+                  "How would you like to develop professionally over the next few years?",
+                  "What motivates you most in a working environment?"
+                ]
+              }
+            ]
+          },
+          {
+            title: "Talking about studies and careers",
+            subtitle: "Journeys, comparisons and work experience",
+            cards: [
+              {
+                heading: "Reflecting on an educational journey",
+                items: [
+                  "When I look back on my years of study, the turning point was when …",
+                  "At first I wanted to become …, but over time I realised I was more interested in …",
+                  "The journey was not always easy, as I had to work hard to …"
+                ]
+              },
+              {
+                heading: "Comparing jobs and professions",
+                items: [
+                  "If we compare the profession of … with that of …, the main difference is that …",
+                  "In my opinion, future careers will require more … than …",
+                  "One advantage of working as a … is …, although one challenge is …"
+                ]
+              },
+              {
+                heading: "Describing work experience",
+                items: [
+                  "My first real experience of the workplace came when I …",
+                  "What I learnt from that experience was that responsibility means …",
+                  "My duties mainly included …, which helped me develop …"
+                ]
+              }
+            ]
+          },
+          {
+            title: "Strong action verbs for a CV",
+            subtitle: "Initiative, teamwork and achievement",
+            cards: [
+              {
+                heading: "For initiative",
+                items: [
+                  "Designed and carried out a project on …",
+                  "Proposed an alternative solution for …",
+                  "Organised a team presentation for …"
+                ]
+              },
+              {
+                heading: "For teamwork and support",
+                items: [
+                  "Contributed actively to the group’s final outcome.",
+                  "Worked with classmates to produce …",
+                  "Supported the running of … through …"
+                ]
+              },
+              {
+                heading: "For skills and achievements",
+                items: [
+                  "Developed strong digital skills through …",
+                  "Coordinated part of a school event or group activity.",
+                  "Achieved recognition in … by taking on the role of …"
+                ]
+              }
+            ]
+          },
+          {
+            title: "A cover letter",
+            subtitle: "Opening, matching, closing",
+            cards: [
+              {
+                heading: "Opening the letter",
+                items: [
+                  "I am writing to express my interest in the position of …",
+                  "I was pleased to learn about the opportunity to work with …"
+                ]
+              },
+              {
+                heading: "Linking experience to the role",
+                items: [
+                  "I believe my experience in … has prepared me well for this role.",
+                  "The skills I developed during my studies in … match the requirements of the position.",
+                  "I consider myself a suitable candidate because I can offer …"
+                ]
+              },
+              {
+                heading: "Closing professionally",
+                items: [
+                  "I would welcome the opportunity to discuss my application in more detail.",
+                  "Please do not hesitate to contact me if you require any further information.",
+                  "Thank you for your time and consideration."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 6,
+        title: "Media Habits, Headlines and Register",
+        intro: "This unit brings together useful language for talking about television and the media, crafting headlines and changing pronouns to shift register.",
+        sections: [
+          {
+            title: "Talking about television and the media",
+            subtitle: "Habits, preferences and evaluation",
+            cards: [
+              {
+                heading: "Describing habits",
+                items: [
+                  "For me, television is mainly a way of relaxing and switching off after a busy day.",
+                  "The time I spend in front of a screen is usually divided between entertainment and information.",
+                  "What I look for in a programme or online video is the chance to learn something or simply unwind.",
+                  "I wouldn’t describe myself as a heavy viewer, but I do enjoy watching …"
+                ]
+              },
+              {
+                heading: "Commenting on content and quality",
+                items: [
+                  "Today’s media offer a wide range of content, but quality can vary a great deal.",
+                  "One programme that held my attention recently was … because …",
+                  "The way I keep up with the news has changed, as I now tend to get updates from …"
+                ]
+              }
+            ]
+          },
+          {
+            title: "Crafting headlines and media-friendly wording",
+            subtitle: "Contrast, strong verbs and wordplay",
+            cards: [
+              {
+                heading: "A quick classroom note",
+                items: [
+                  "Effective headlines often rely on contrast, strong verbs, concise wording or a touch of wordplay."
+                ]
+              },
+              {
+                heading: "Sample headlines for news or current affairs",
+                items: [
+                  "Behind the Screen: What’s Really Happening?",
+                  "The World in 60 Minutes: What You Need to Know About …",
+                  "In Focus: Young People Speak About …"
+                ]
+              },
+              {
+                heading: "Sample headlines for entertainment features",
+                items: [
+                  "Travelling Through Imagination: A Journey into …",
+                  "Beyond the Limits: The Show That Pushes Boundaries",
+                  "Youth Voices: A Programme Made by Young People, for Young People"
+                ]
+              }
+            ]
+          },
+          {
+            title: "Changing pronouns to shift register",
+            subtitle: "From personal to more objective wording",
+            cards: [
+              {
+                heading: "From personal to more objective",
+                items: [
+                  "I watch television to relax. → Many teenagers watch television as a form of relaxation."
+                ]
+              },
+              {
+                heading: "Using reflexive forms",
+                items: [
+                  "Instead of blaming others for the quality of what we watch, we should ask ourselves what choices we make as viewers."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 7,
+        title: "Everyday Problems, Safety and Formal Letters",
+        intro: "This unit collects useful language for advice, proposals, cycling safety, adverbs of precision, obligation and formal letters to local authorities.",
+        sections: [
+          {
+            title: "Advice and proposals",
+            subtitle: "Environment, food choices and community action",
+            cards: [
+              {
+                heading: "Environment and food choices",
+                items: [
+                  "To protect consumers from the possible risks associated with genetically modified foods, it is important to …",
+                  "One practical solution would be to choose products that are clearly labelled and responsibly sourced.",
+                  "Public authorities, as well as consumers, should insist on clear labelling and transparent information.",
+                  "We should check product labels carefully so that we know exactly what we are buying and consuming."
+                ]
+              },
+              {
+                heading: "Writing to a local authority or community body",
+                items: [
+                  "I am writing to draw your attention to the need for …",
+                  "We believe that immediate action on the issue of … would improve daily life in the area.",
+                  "As learners in this community, we would like to suggest the creation of …",
+                  "Restoring the … would have a positive effect on residents’ quality of life because …"
+                ]
+              }
+            ]
+          },
+          {
+            title: "Instructions and safety advice: cycling",
+            subtitle: "Preparation and safe behaviour on the road",
+            cards: [
+              {
+                heading: "Equipment and preparation",
+                items: [
+                  "Before setting off on your bike, the first thing you should check is …",
+                  "Never forget your helmet, as it offers essential protection in the event of an accident.",
+                  "Check your brakes and tyres carefully before going out on the road."
+                ]
+              },
+              {
+                heading: "Safe behaviour on the road",
+                items: [
+                  "When cycling near traffic, keep to the correct side of the road and follow road signs carefully.",
+                  "Use clear hand signals to let other road users know when you are turning or slowing down.",
+                  "Stay alert at all times and avoid wearing headphones so that you can hear what is happening around you."
+                ]
+              }
+            ]
+          },
+          {
+            title: "Useful adverbs for precision",
+            subtitle: "Clear, simple examples",
+            cards: [
+              {
+                heading: "Examples",
+                items: [
+                  "We stay informed regularly.",
+                  "We respond immediately.",
+                  "We travel carefully.",
+                  "We eat healthily."
+                ]
+              }
+            ]
+          },
+          {
+            title: "Verbs of obligation and phrases of necessity",
+            subtitle: "Urgent action, responsibility and warning",
+            cards: [
+              {
+                heading: "For urgent action",
+                items: [
+                  "Immediate action must be taken to address …",
+                  "There is an urgent need for …",
+                  "As citizens and learners, we ought to take action."
+                ]
+              },
+              {
+                heading: "For institutional responsibility",
+                items: [
+                  "It is the responsibility of the local authority to …",
+                  "It is essential to ensure the safety of …",
+                  "It is necessary to invest in …"
+                ]
+              },
+              {
+                heading: "For warning and guidance",
+                items: [
+                  "We cannot continue to ignore the problem of …",
+                  "It is everyone’s duty to protect …"
+                ]
+              }
+            ]
+          },
+          {
+            title: "A simple framework for a formal letter",
+            subtitle: "Greeting, issue, proposal and closing",
+            cards: [
+              {
+                heading: "Suggested structure",
+                items: [
+                  "Greeting – Dear Mayor / Dear Council Members,",
+                  "Reason for writing – I am writing to express our concern about …",
+                  "The issue – The main issue in our area is …, which affects residents because …",
+                  "Suggested solution – We would like to suggest the installation / creation of …",
+                  "Closing – We hope you will consider this matter seriously.",
+                  "Sign-off – Yours faithfully / Yours sincerely,"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 8,
+        title: "Social Issues, Evidence and Counter-Argument",
+        intro: "This unit organises useful language for argumentation, evidence, counter-argument and clear conclusions.",
+        sections: [
+          {
+            title: "Argumentation and evidence",
+            subtitle: "Introducing issues, using data and referring to institutions",
+            cards: [
+              {
+                heading: "Introducing a social issue",
+                items: [
+                  "Alcohol consumption among underage young people is becoming an increasingly serious concern.",
+                  "Many teenagers turn to alcohol because they believe it will help them fit in.",
+                  "When we examine the causes of the problem, we can see that limited awareness and media influence both play a role."
+                ]
+              },
+              {
+                heading: "Supporting a point with evidence",
+                items: [
+                  "According to recent survey data, a significant proportion of young people report that …",
+                  "The evidence presented in the text supports the view that …",
+                  "This position is not based on assumption alone; it is reinforced by data showing that …",
+                  "An analysis of the findings suggests that prevention is more effective than …"
+                ]
+              },
+              {
+                heading: "Referring to institutions and responsibility",
+                items: [
+                  "Policy-makers can help reduce the problem by introducing stricter controls on the sale of alcohol to minors.",
+                  "The media can contribute by promoting healthier and more responsible models of behaviour.",
+                  "Education should play a preventive role by developing young people’s critical thinking about risky behaviour and addiction."
+                ]
+              }
+            ]
+          },
+          {
+            title: "Distinguishing types of support",
+            subtitle: "Argument, statistical evidence and factual evidence",
+            cards: [
+              {
+                heading: "Argument",
+                items: [
+                  "Logical reasoning.",
+                  "Young people are often influenced by the environment around them because …"
+                ]
+              },
+              {
+                heading: "Statistical evidence",
+                items: [
+                  "Surveys or percentages.",
+                  "A recent survey found that 40% of teenagers reported that …"
+                ]
+              },
+              {
+                heading: "Factual evidence",
+                items: [
+                  "Verifiable facts or events.",
+                  "The rise in road accidents has been linked to …"
+                ]
+              }
+            ]
+          },
+          {
+            title: "Counter-argument and refutation",
+            subtitle: "Presenting the other side and replying to it",
+            cards: [
+              {
+                heading: "Introducing the opposing view",
+                items: [
+                  "Some people argue that … because …",
+                  "It is often claimed that …",
+                  "A commonly repeated argument is that …"
+                ]
+              },
+              {
+                heading: "Refuting the opposing view",
+                items: [
+                  "However, the evidence suggests that the reality is rather different, since …",
+                  "Even though this argument may sound reasonable at first, it overlooks the fact that …",
+                  "By contrast, experience and research show that …"
+                ]
+              }
+            ]
+          },
+          {
+            title: "Linking phrases for conclusions",
+            subtitle: "Direct conclusions, summaries and final emphasis",
+            cards: [
+              {
+                heading: "Drawing a direct conclusion",
+                items: [
+                  "Therefore, it is clear that addressing this issue requires …",
+                  "As a result, cooperation between families, schools and public institutions is essential.",
+                  "For this reason, we need to rethink our attitude towards …"
+                ]
+              },
+              {
+                heading: "Summing up",
+                items: [
+                  "To sum up, prevention remains our strongest tool.",
+                  "In conclusion, all the evidence points to the fact that …",
+                  "Ultimately, responsibility lies both with the individual and with society as a whole."
+                ]
+              },
+              {
+                heading: "Adding final emphasis",
+                items: [
+                  "In light of the above, it becomes clear that …",
+                  "Taken together, these points lead us to the conclusion that …"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 9,
+        title: "Definitions, Science and Informative Speaking",
+        intro: "This unit gathers useful language for definitions, glossary entries, informative speaking, sequencing explanations and comparing scientific with literary language.",
+        sections: [
+          {
+            title: "Writing definitions and glossary entries",
+            subtitle: "Category, distinctive feature and examples",
+            cards: [
+              {
+                heading: "A note on structure",
+                items: [
+                  "A strong definition usually combines a general category with the feature that makes the concept distinctive."
+                ]
+              },
+              {
+                heading: "Model language for definitions",
+                items: [
+                  "The term … refers to …, which is characterised by …",
+                  "… can be defined as a type of … whose main function is to …",
+                  "In astronomy, … is regarded as …"
+                ]
+              },
+              {
+                heading: "Model language for glossary entries",
+                items: [
+                  "Atmosphere: the layer of gases surrounding a planet.",
+                  "Civilisation: the sum of a society’s cultural, intellectual and material achievements.",
+                  "Science fiction film: a film genre built around imagined scientific or technological developments."
+                ]
+              }
+            ]
+          },
+          {
+            title: "An informative presentation",
+            subtitle: "Water and the water cycle",
+            cards: [
+              {
+                heading: "Opening the talk",
+                items: [
+                  "Today we’re going to explore the fascinating and essential world of water.",
+                  "Have you ever wondered how the water we drink today may have been part of Earth’s water cycle for millions of years?"
+                ]
+              },
+              {
+                heading: "Explaining the process",
+                items: [
+                  "The process begins with evaporation, when heat from the sun turns liquid water into water vapour.",
+                  "Next comes condensation, when water vapour cools and forms clouds.",
+                  "The cycle continues with precipitation, as water returns to the Earth in the form of rain, snow or hail.",
+                  "Finally, water collects again in rivers, lakes, seas and the ground, ready for the cycle to begin again."
+                ]
+              },
+              {
+                heading: "Explaining significance",
+                items: [
+                  "Water is not simply a natural resource; it is essential to all forms of life.",
+                  "Without water and a suitable atmosphere, life as we know it would not be possible."
+                ]
+              }
+            ]
+          },
+          {
+            title: "Techniques for an informative leaflet",
+            subtitle: "Headings, sentence length and clarity",
+            cards: [
+              {
+                heading: "Helpful features",
+                items: [
+                  "Use short, clear headings such as Did you know?, Water scarcity, or Ways to save water.",
+                  "Keep sentences concise and use bullet points where appropriate.",
+                  "Choose simple, direct verbs so that the leaflet is easy to read quickly."
+                ]
+              }
+            ]
+          },
+          {
+            title: "Sequencing phrases for the water cycle",
+            subtitle: "Beginning, moving through stages and completing the cycle",
+            cards: [
+              {
+                heading: "Beginning the explanation",
+                items: [
+                  "The cycle starts in large bodies of water, where …",
+                  "As the sun heats the surface, water begins to …"
+                ]
+              },
+              {
+                heading: "Moving from stage to stage",
+                items: [
+                  "The next stage is …",
+                  "As the vapour rises into cooler layers of air, …",
+                  "Once the clouds become saturated, water returns to the Earth as …"
+                ]
+              },
+              {
+                heading: "Completing the cycle",
+                items: [
+                  "Eventually, the water gathers again in lakes, rivers and oceans.",
+                  "This process repeats continuously and helps maintain the balance of nature.",
+                  "It is a self-sustaining cycle in which water is constantly moving and changing state."
+                ]
+              }
+            ]
+          },
+          {
+            title: "Scientific and literary definitions",
+            subtitle: "Purpose, language and the Moon as an example",
+            cards: [
+              {
+                heading: "Comparing purpose and language",
+                items: [
+                  "Scientific definition – Purpose: to give accurate information.",
+                  "Scientific definition – Language: literal, precise and objective.",
+                  "Literary definition / description – Purpose: to create feeling, imagery or atmosphere.",
+                  "Literary definition / description – Language: figurative, expressive and subjective."
+                ]
+              },
+              {
+                heading: "Example: the Moon",
+                items: [
+                  "The Moon is Earth’s only natural satellite, orbiting the planet at an average distance of about 384,400 km.",
+                  "The moon is the pale lantern of the night sky, lighting the darkness with a quiet, otherworldly glow."
+                ]
+              },
+              {
+                heading: "Useful language for analysing the comparison",
+                items: [
+                  "The scientific definition focuses on measurable facts, whereas the literary description highlights imagery and feeling.",
+                  "The first appeals mainly to logic and precision, while the second appeals to imagination and emotion.",
+                  "The contrast between a phrase such as natural satellite and a phrase such as silver ship of the sky shows how differently language can be used."
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const termDefinitions = {
+      "landmarks": "important or well-known places that people recognise easily",
+      "paraphrasing": "saying the same idea in different words",
+      "informational": "giving facts or information rather than telling a story",
+      "landmark": "an important building or place that is easy to recognise",
+      "compromise": "an agreement in which both sides change something a little",
+      "subheading": "a smaller title inside a text section",
+      "key words": "the most important words that carry the main meaning",
+      "accommodation": "a place for someone to stay or live temporarily",
+      "transition": "a word or phrase that helps one part of a text move smoothly to the next",
+      "assertive": "confident and clear, without being shy or uncertain",
+      "imperatives": "verb forms used for commands or instructions",
+      "modal verbs": "verbs like can, should, must, might that show possibility, duty or advice",
+      "figurative": "not literal; using images, comparisons or symbols",
+      "cohesion": "the way parts of a text connect smoothly",
+      "persuasiveness": "how strongly something manages to convince you",
+      "counter-argument": "the opposite point of view in a debate or text",
+      "refutation": "showing why the opposite argument is weak or wrong",
+      "verifiable": "able to be checked and proved true",
+      "precipitation": "rain, snow or hail falling from clouds",
+      "evaporation": "when liquid turns into vapour because of heat",
+      "condensation": "when vapour cools and turns back into tiny drops of liquid",
+      "saturated": "completely full so that no more can be added",
+      "literal": "using the exact and normal meaning of words",
+      "objective": "based on facts, not personal feelings",
+      "subjective": "based on personal feelings or opinions",
+      "imagery": "language that helps the reader picture something clearly",
+      "otherworldly": "strange, magical or unlike ordinary life",
+      "cultural heritage": "traditions, monuments and achievements passed down through time",
+      "initiative": "the ability to start something useful without being told",
+      "qualifications": "official achievements such as exams, courses or certificates",
+      "professionally": "in a serious, skilled and work-related way",
+      "responsibly": "in a careful and sensible way"
+    };
+
+    function escapeRegExp(text) {
+      return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function annotateText(text) {
+      let result = text;
+      Object.keys(termDefinitions)
+        .sort((a, b) => b.length - a.length)
+        .forEach(term => {
+          const regex = new RegExp(`(^|[^A-Za-z])(${escapeRegExp(term)})(?=$|[^A-Za-z])`, "gi");
+          result = result.replace(regex, (match, before, found) => `${before}<span class="term" tabindex="0" data-tip="${termDefinitions[term]}">${found}</span>`);
+        });
+      return result;
+    }
+
+    const unitTabs = document.getElementById("unitTabs");
+    const unitPanels = document.getElementById("unitPanels");
+    const tooltip = document.getElementById("tooltip");
+    let activeTerm = null;
+
+    function renderTabs() {
+      unitTabs.innerHTML = units.map((unit, index) => `
+        <button class="unit-tab ${index === 0 ? "active" : ""}" type="button" data-id="${unit.id}">${unit.title}</button>
+      `).join("");
+    }
+
+    function renderPanels() {
+      unitPanels.innerHTML = units.map((unit, index) => `
+        <section class="unit-panel ${index === 0 ? "active" : ""}" id="unit-${unit.id}">
+          <div class="unit-head">
+            <h2>${unit.title}</h2>
+            <p>${annotateText(unit.intro)}</p>
+          </div>
+          <div class="sections">
+            ${unit.sections.map(section => `
+              <details class="section-box">
+                <summary>
+                  <span class="summary-text">
+                    <span>${section.title}</span>
+                    <small>${annotateText(section.subtitle)}</small>
+                  </span>
+                  <span class="chevron">⌄</span>
+                </summary>
+                <div class="section-content">
+                  <div class="content-grid">
+                    ${section.cards.map(card => `
+                      <article class="mini-card">
+                        <h4>${card.heading}</h4>
+                        <div class="phrase-list">
+                          ${card.items.map(item => `<div class="phrase">${annotateText(item)}</div>`).join("")}
+                        </div>
+                      </article>
+                    `).join("")}
+                  </div>
+                </div>
+              </details>
+            `).join("")}
+          </div>
+        </section>
+      `).join("");
+    }
+
+    function activateUnit(id) {
+      document.querySelectorAll(".unit-tab").forEach(tab => {
+        tab.classList.toggle("active", Number(tab.dataset.id) === id);
+      });
+      document.querySelectorAll(".unit-panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === `unit-${id}`);
+      });
+      hideTooltip();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function positionTooltip(target) {
+      const rect = target.getBoundingClientRect();
+      const pad = 12;
+      const tooltipRect = tooltip.getBoundingClientRect();
+      let left = rect.left;
+      let top = rect.top - tooltipRect.height - 12;
+
+      if (left + tooltipRect.width > window.innerWidth - pad) {
+        left = window.innerWidth - tooltipRect.width - pad;
+      }
+      if (left < pad) left = pad;
+
+      if (top < pad) top = rect.bottom + 12;
+      if (top + tooltipRect.height > window.innerHeight - pad) {
+        top = Math.max(pad, window.innerHeight - tooltipRect.height - pad);
+      }
+
+      tooltip.style.left = `${left}px`;
+      tooltip.style.top = `${top}px`;
+    }
+
+    function showTooltip(target) {
+      const tip = target.dataset.tip;
+      if (!tip) return;
+      activeTerm = target;
+      tooltip.textContent = tip;
+      tooltip.classList.add("show");
+      positionTooltip(target);
+    }
+
+    function hideTooltip() {
+      activeTerm = null;
+      tooltip.classList.remove("show");
+    }
+
+    renderTabs();
+    renderPanels();
+
+    unitTabs.addEventListener("click", event => {
+      const btn = event.target.closest(".unit-tab");
+      if (!btn) return;
+      activateUnit(Number(btn.dataset.id));
+    });
+
+    document.addEventListener("mouseover", event => {
+      const term = event.target.closest(".term");
+      if (term) showTooltip(term);
+    });
+
+    document.addEventListener("mouseout", event => {
+      const term = event.target.closest(".term");
+      if (term && !event.relatedTarget?.closest?.(".term")) hideTooltip();
+    });
+
+    document.addEventListener("focusin", event => {
+      const term = event.target.closest(".term");
+      if (term) showTooltip(term);
+    });
+
+    document.addEventListener("focusout", event => {
+      const term = event.target.closest(".term");
+      if (term) hideTooltip();
+    });
+
+    document.addEventListener("click", event => {
+      const term = event.target.closest(".term");
+      if (term) {
+        if (activeTerm === term && tooltip.classList.contains("show")) {
+          hideTooltip();
+        } else {
+          showTooltip(term);
+        }
+      } else {
+        hideTooltip();
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      if (activeTerm && tooltip.classList.contains("show")) positionTooltip(activeTerm);
+    }, { passive: true });
+
+    window.addEventListener("resize", () => {
+      if (activeTerm && tooltip.classList.contains("show")) positionTooltip(activeTerm);
+    });
+  </script>
+</body>
+</html>
